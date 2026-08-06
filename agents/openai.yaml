@@ -1,4 +1,4 @@
 interface:
   display_name: "Video_Analyze"
-  short_description: "把知识视频重构为带关键截图的 Markdown、HTML 与 PDF 学习教程"
-  default_prompt: "Use $video-analyze to turn this knowledge video into one detailed illustrated learning guide and sync the same guide to Obsidian."
+  short_description: "把单集或长课程重构为按内容规模展开的图文学习教程"
+  default_prompt: "Use $video-analyze to turn this recording into a source-traceable illustrated learning guide whose depth scales with the material."

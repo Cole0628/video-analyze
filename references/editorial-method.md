@@ -49,10 +49,12 @@ Introduce each principle immediately before the operation it explains. Do not pl
 
 ## 3. Build a dependency outline
 
+Inventory source units and create the coverage manifest defined in [scaling-and-coverage.md](scaling-and-coverage.md) before drafting an extended course.
+
 Create a table before drafting:
 
-| Chapter | Learner question | Required prior idea | Source segments | Visual evidence | Completion proof |
-|---|---|---|---|---|---|
+| Chapter | Learner question | Teaching units | Required prior idea | Source segments | Visual evidence | Completion proof |
+|---|---|---|---|---|---|---|
 
 Reject the outline if chapter order merely mirrors timestamps.
 
@@ -162,6 +164,8 @@ Do not draft until all are true:
 - the learner outcome is observable;
 - prerequisite concepts appear before dependent steps;
 - each important source segment maps to a chapter or is intentionally excluded;
+- for extended courses, every expected source unit is accounted for exactly once in the coverage manifest;
+- for extended courses, the planned depth scales with distinct teaching units, and any unusually high compression is justified by real duplication rather than a target article size;
 - every planned screenshot has a specific teaching purpose;
 - the outline contains verification and failure recovery;
 - the running case is consistent;

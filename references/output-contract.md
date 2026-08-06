@@ -16,6 +16,8 @@ deliverables/
 
 Keep transcripts, source maps, candidate frames, contact sheets, browser screenshots, and validation renders under `work/` or `validation/`.
 
+For extended courses, also keep `coverage-manifest.json` and reviewed module drafts under `work/`. They are internal controls, not reader deliverables.
+
 ## Markdown frontmatter
 
 Use:
@@ -62,6 +64,8 @@ Adapt section names to the subject:
 ```
 
 Avoid a generic anatomy when the subject has a more natural structure.
+
+For extended courses, use parts and chapter navigation as needed. Preserve one canonical learning guide, but let its depth grow with the number of distinct teaching units. Do not replace it with a deck, topic catalog, or executive summary unless the user requested that format.
 
 ## Hidden source anchors
 
@@ -123,6 +127,7 @@ Require:
 - course topic in `<title>` and first `<h1>`;
 - responsive layout at desktop and phone widths;
 - semantic headings and navigable table of contents for long guides;
+- usable part and chapter navigation for extended courses;
 - subject-specific visual language;
 - readable type, code, tables, and captions;
 - relative asset paths;
@@ -163,6 +168,7 @@ Report only useful facts:
 - final course title;
 - links to HTML, PDF, Markdown, and Obsidian note;
 - screenshot count;
+- source-unit coverage counts for extended courses: included, deduplicated, and excluded;
 - PDF page count;
 - validation outcome;
 - any material limitation.
