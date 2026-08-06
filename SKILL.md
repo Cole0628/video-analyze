@@ -1,6 +1,6 @@
 ---
 name: video-analyze
-description: "Turn knowledge-heavy videos and recordings from Bilibili, YouTube, Feishu/Lark Minutes, Xiaoe, ordinary websites, or local media files into one detailed illustrated learning package: canonical Markdown with hidden source anchors, responsive HTML, verified PDF, and optional Obsidian sync. Use when the user asks to analyze, study, explain, structure, archive, or convert a course, tutorial, lecture, webinar, screen recording, or meeting into a teachable document rather than a chronological recap."
+description: "Use when the user asks to analyze, study, explain, structure, archive, or convert a knowledge-heavy video, multi-part course, tutorial, lecture, webinar, screen recording, or meeting into a teachable standalone learning document."
 ---
 
 # Video_Analyze
@@ -16,10 +16,11 @@ Produce one reader-facing edition: a course-like learning guide. Keep transcript
 5. Store ordinary timestamps in hidden Markdown source anchors. Do not expose them in HTML or PDF unless a location is itself essential to the lesson.
 6. Deliver only the canonical Markdown, HTML, PDF, and their referenced image assets. Do not create a second “analysis archive” edition.
 7. Sync the same canonical learning content to Obsidian when the user has authorized knowledge-base updates. Do not copy raw video into the vault.
+8. Scale depth from distinct teaching units. Never force a multi-hour or multi-part course into the familiar size of a one-hour guide.
 
 ## Read the relevant resources
 
-- Always read [references/editorial-method.md](references/editorial-method.md) and [references/output-contract.md](references/output-contract.md).
+- Always read [references/editorial-method.md](references/editorial-method.md), [references/scaling-and-coverage.md](references/scaling-and-coverage.md), and [references/output-contract.md](references/output-contract.md).
 - Read [references/source-adapters.md](references/source-adapters.md) before acquiring or transcribing media.
 - Read [references/obsidian-sync.md](references/obsidian-sync.md) when Obsidian sync is requested or configured.
 
@@ -28,6 +29,8 @@ Produce one reader-facing edition: a course-like learning guide. Keep transcript
 ### 1. Establish scope and reader level
 
 - Identify the source, course topic, language, desired depth, and any requested focus.
+- Inventory source units and classify the material as a standard guide or extended course using [references/scaling-and-coverage.md](references/scaling-and-coverage.md).
+- Treat a slide deck, overview, or executive summary as a different deliverable. Do not substitute one for the standalone guide unless the user requested it.
 - Reuse the user's known preferences and knowledge base. If a compact knowledge-profile note exists, read it first. Otherwise use targeted searches for notes relevant to this topic; do not scan an entire vault.
 - Make a reasonable first-pass assumption when the source and desired output are already clear. Ask only when a missing choice would materially change the course.
 - Create a work area with separate `work/` and `deliverables/` folders. Preserve user originals.
@@ -41,6 +44,8 @@ Recommended layout:
 │   ├── transcript/
 │   ├── frames/
 │   ├── source-map.json
+│   ├── coverage-manifest.json
+│   ├── module-drafts/
 │   └── editorial-outline.md
 └── deliverables/
     ├── <course-title>.md
@@ -66,6 +71,7 @@ Recommended layout:
   - source claims;
   - editor explanations or inferences;
   - time-sensitive facts verified from current authoritative sources.
+- For extended courses, create the complete source-unit inventory and coverage manifest before drafting. Account for every unit as included, deduplicated, or excluded with the required evidence.
 - Browse official sources when current product behavior, pricing, law, software interfaces, or other unstable facts matter. Mark additions that were not present in the recording.
 
 ### 4. Generate and curate screenshot candidates
@@ -86,6 +92,7 @@ Recommended layout:
 - Classify the material as conceptual, procedural, or hybrid.
 - State the learner's final capability in one sentence.
 - Build the chapter order from conceptual dependency, not recording order.
+- Allocate every distinct teaching unit to a chapter. Do not merge units merely because they share a tool name or production stage.
 - Use one running case when it reduces cognitive load.
 - Define unfamiliar terms before using them.
 - For every major chapter, answer:
@@ -114,6 +121,8 @@ Do not begin prose until the outline passes the editorial gate in [references/ed
 - Label uncertainty and distinguish source content from explanatory additions.
 - Paraphrase copyrighted narration. Quote only short passages when the exact wording is necessary.
 - Follow the chapter and figure specifications in [references/output-contract.md](references/output-contract.md).
+- For extended courses, draft and review complete dependency modules under `work/module-drafts/`, then integrate them into the canonical Markdown. Do not compress the entire course in one final-generation pass.
+- Run the scale review before HTML generation. If the body remains similar in size and depth to a much shorter guide, require evidence from the coverage manifest that the extra source was truly redundant.
 
 ### 7. Create the HTML
 
@@ -149,11 +158,13 @@ Do not begin prose until the outline passes the editorial gate in [references/ed
 
 ### 10. Run final gates and hand off
 
-Run [scripts/validate_package.py](scripts/validate_package.py) with source-anchor enforcement. Confirm:
+Run [scripts/validate_package.py](scripts/validate_package.py) with source-anchor enforcement. For extended courses, also pass `--require-coverage-manifest --coverage-manifest work/coverage-manifest.json`. Confirm:
 
 - course title is topic-only and consistent across Markdown, HTML, and PDF;
 - the guide is explanatory rather than chronological;
 - all important concepts have enough context and verification;
+- every expected source unit is accounted for, and every included unit has a direct Markdown source anchor;
+- extended-course depth reflects its distinct teaching units rather than a fixed article-size ceiling;
 - screenshot coverage is complete without redundancy;
 - all local assets exist;
 - hidden source anchors parse as JSON and do not leak into HTML;
